@@ -122,3 +122,22 @@ function createFallingPetals() {
   }
 }
 createFallingPetals();
+
+
+function createFallingHearts() {
+  const layer = document.getElementById("petalLayer");
+  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const heartCount = window.innerWidth < 600 ? 5 : 9;
+  for (let i = 0; i < heartCount; i += 1) {
+    const heart = document.createElement("span");
+    heart.className = "falling-heart";
+    heart.textContent = "♥";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (10 + Math.random() * 9) + "px";
+    heart.style.animationDuration = (15 + Math.random() * 13) + "s";
+    heart.style.animationDelay = (-Math.random() * 25) + "s";
+    layer.appendChild(heart);
+  }
+}
+createFallingHearts();
