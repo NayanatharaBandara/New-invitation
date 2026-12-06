@@ -796,3 +796,74 @@ body {
     will-change: auto;
   }
 }
+
+
+/* Full-width dark wedding footer band */
+.wedding-footer {
+  width: 100%;
+  margin: 28px 0 0;
+  padding: 48px 24px 42px;
+  color: #f8f2e7;
+  text-align: center;
+  background: linear-gradient(135deg, #302820 0%, #44372b 52%, #2b241f 100%);
+  border-top: 1px solid rgba(196, 154, 67, .72);
+  box-shadow: 0 -12px 32px rgba(48, 40, 32, .10);
+}
+.wedding-footer-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.wedding-footer-ornament,
+.wedding-footer-bottom-ornament {
+  display: block;
+  color: #d6b66f;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.wedding-footer-message {
+  max-width: 620px;
+  margin: 18px auto 20px;
+  color: rgba(248, 242, 231, .88);
+  font-size: .9rem;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: .035em;
+}
+.wedding-footer-names {
+  color: #e4c783;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 6vw, 3.4rem);
+  line-height: 1.2;
+}
+.wedding-footer-names span {
+  color: #f1dfb5;
+  font-family: 'Cinzel', serif;
+  font-size: .42em;
+  vertical-align: middle;
+  padding: 0 7px;
+}
+.wedding-footer-date {
+  margin-top: 10px;
+  color: rgba(248, 242, 231, .82);
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.wedding-footer-bottom-ornament {
+  margin-top: 22px;
+  font-size: 1rem;
+}
+@media (max-width: 520px) {
+  .wedding-footer {
+    margin-top: 20px;
+    padding: 38px 20px 34px;
+  }
+  .wedding-footer-message {
+    font-size: .82rem;
+  }
+  .wedding-footer-date {
+    font-size: .65rem;
+    letter-spacing: .17em;
+  }
+}
