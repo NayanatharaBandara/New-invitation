@@ -707,3 +707,92 @@ body {
   .location-item:hover,
   .rsvp-contact:hover { transform: none; }
 }
+
+
+/* More noticeable, slow floating motion for the invitation cards */
+.event-card,
+.count-box,
+.location-item,
+.rsvp-contact {
+  animation: romantic-card-float 5.8s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.event-card:nth-child(2),
+.location-item:nth-child(2),
+.rsvp-contact:nth-child(2),
+.count-box:nth-child(even) {
+  animation-delay: -2.9s;
+}
+.count-box:nth-child(3) { animation-delay: -1.45s; }
+.count-box:nth-child(4) { animation-delay: -4.35s; }
+
+@keyframes romantic-card-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 12px 28px rgba(75, 57, 28, .08);
+  }
+  50% {
+    transform: translate3d(0, -13px, 0);
+    box-shadow: 0 22px 38px rgba(75, 57, 28, .14);
+  }
+}
+
+/* Delicate footer signature */
+.footer-note {
+  max-width: 760px;
+  margin: 8px auto 0;
+  padding: 18px 20px 42px;
+}
+.footer-message {
+  color: var(--text-soft);
+  font-size: .88rem;
+  letter-spacing: .02em;
+}
+.footer-rule {
+  width: min(100%, 420px);
+  height: 1px;
+  margin: 22px auto 15px;
+  position: relative;
+  background: linear-gradient(90deg, transparent, rgba(196,154,67,.78), transparent);
+}
+.footer-rule span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 13px;
+  color: var(--gold);
+  background: rgba(248,242,231,.94);
+  font-size: 1rem;
+  line-height: 1;
+}
+.footer-couple {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  color: #a77b2e;
+  line-height: 1.2;
+}
+.footer-couple span {
+  font-family: 'Cinzel', serif;
+  font-size: .48em;
+  vertical-align: middle;
+  padding: 0 5px;
+}
+.footer-date {
+  margin-top: 5px;
+  color: var(--gold-dark);
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .count-box,
+  .location-item,
+  .rsvp-contact {
+    animation: none !important;
+    will-change: auto;
+  }
+}
