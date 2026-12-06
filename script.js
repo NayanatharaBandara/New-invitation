@@ -7,6 +7,7 @@ const openBtn = document.getElementById("openBtn");
 const musicToggle = document.getElementById("musicToggle");
 const music = new Audio("audio2.mpeg");
 music.loop = true;
+music.preload = "auto";
 
 
 const daysEl = document.getElementById("days");
@@ -102,3 +103,22 @@ if (musicToggle) musicToggle.addEventListener("click", toggleMusic);
 
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
+
+
+function createFallingPetals() {
+  const layer = document.getElementById("petalLayer");
+  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const petalCount = window.innerWidth < 600 ? 10 : 18;
+  for (let i = 0; i < petalCount; i += 1) {
+    const petal = document.createElement("span");
+    petal.className = "falling-petal";
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.animationDuration = (12 + Math.random() * 12) + "s";
+    petal.style.animationDelay = (-Math.random() * 22) + "s";
+    petal.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+    petal.style.transform = "scale(" + (0.65 + Math.random() * 0.7).toFixed(2) + ")";
+    layer.appendChild(petal);
+  }
+}
+createFallingPetals();
