@@ -634,3 +634,76 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .falling-petal { animation: none; display: none; }
 }
+
+
+/* Soft, romantic motion for the invitation cards */
+.event-card,
+.count-box,
+.location-item,
+.rsvp-contact,
+.wedding-art-wrap {
+  animation: gentle-card-float 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+.event-card:nth-child(2),
+.count-box:nth-child(even),
+.location-item:nth-child(2),
+.rsvp-contact:nth-child(2) {
+  animation-delay: -3.7s;
+}
+.count-box:nth-child(3) { animation-delay: -1.8s; }
+.count-box:nth-child(4) { animation-delay: -5.4s; }
+.wedding-art-wrap {
+  animation-duration: 8.5s;
+  animation-delay: -2.4s;
+}
+@keyframes gentle-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.event-card,
+.count-box,
+.location-item,
+.rsvp-contact {
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+.event-card:hover,
+.count-box:hover,
+.location-item:hover,
+.rsvp-contact:hover {
+  box-shadow: 0 18px 36px rgba(75, 57, 28, .14);
+  border-color: rgba(196, 154, 67, .62);
+}
+
+/* Tiny floating hearts join the falling petals */
+.falling-heart {
+  position: absolute;
+  top: -35px;
+  color: rgba(183, 116, 125, .58);
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(183, 116, 125, .12);
+  animation: heart-fall linear infinite;
+}
+@keyframes heart-fall {
+  0% { transform: translate3d(0, -4vh, 0) rotate(-12deg) scale(.75); opacity: 0; }
+  12% { opacity: .62; }
+  50% { transform: translate3d(-22px, 52vh, 0) rotate(12deg) scale(1); }
+  88% { opacity: .5; }
+  100% { transform: translate3d(24px, 108vh, 0) rotate(-8deg) scale(.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .count-box,
+  .location-item,
+  .rsvp-contact,
+  .wedding-art-wrap,
+  .falling-heart {
+    animation: none !important;
+    will-change: auto;
+  }
+  .event-card:hover,
+  .count-box:hover,
+  .location-item:hover,
+  .rsvp-contact:hover { transform: none; }
+}
