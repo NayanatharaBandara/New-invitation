@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
   <button class="music-toggle" id="musicToggle" type="button" aria-label="Play or pause music">♪</button>
 
   <section class="intro-screen" id="introScreen">
@@ -31,18 +32,31 @@
   <main class="invitation hidden" id="invitation">
     <section class="hero glass-card reveal">
       <p class="eyebrow">Together with their families</p>
-      <h1 class="couple-names">Gimhan <span>&amp;</span> Oshadhi</h1>
-
-      <div class="family-message">
-        <p>With the blessings of their families</p>
-        <p class="family-names">
-          <b>Mr. Lakshman (Late) &amp; Mrs. Manisha Peris</b><br>
-          together with<br>
-          <b>Mr. Granville Jayasuriya &amp; Mrs. Dilanthi Jayasuriya</b>
-        </p>
+      <div class="couple-family-grid">
+        <div class="couple-family-column">
+          <h1 class="couple-names">Gimhan</h1>
+          <div class="family-message">
+            <p class="parent-line">Son of</p>
+            <p class="family-names">
+              Mr. W. K. Lakshman (Late)<br>
+              &amp; Mrs. Manisha Peris
+            </p>
+          </div>
+        </div>
+        <div class="couple-family-divider" aria-hidden="true"></div>
+        <div class="couple-family-column">
+          <h1 class="couple-names">Oshadhi</h1>
+          <div class="family-message">
+            <p class="parent-line">Daughter of</p>
+            <p class="family-names">
+              Mr. Granville Jayasuriya<br>
+              &amp; Mrs. Dilanthi Jayasuriya
+            </p>
+          </div>
+        </div>
       </div>
 
-      
+      <p class="family-note">With the love and blessings of their families</p>
 
       <div class="invitation-message">
         <p class="invite-line"><strong>Joyfully invite you to share in the celebration of their marriage.</strong></p>
@@ -59,14 +73,14 @@
 
       <div class="event-details">
         <article class="event-card">
-          <span class="event-time">3.00 PM</span>
+          <span class="event-time">3.30 PM</span>
           <span class="event-label">Wedding Ceremony</span>
           <span class="event-venue">St. Mary's Church<br>Dehiwala</span>
         </article>
         <article class="event-card">
           <span class="event-time">6.30 PM onwards</span>
           <span class="event-label">Wedding Reception</span>
-          <span class="event-venue">Mount Lavinia Hotel</span>
+          <span class="event-venue">Empire Ballroom<br>Mount Lavinia Hotel</span>
         </article>
       </div>
     </section>
@@ -97,13 +111,13 @@
       </div>
       <div class="location-list">
         <div class="location-item">
-          <p class="location-time">3.00 PM · Wedding Ceremony</p>
+          <p class="location-time">3.30 PM · Wedding Ceremony</p>
           <h3><b>St. Mary's Church, Dehiwala</b></h3>
           <a class="gold-btn" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Mary%27s+Church+Dehiwala+Sri+Lanka" target="_blank" rel="noopener noreferrer">View Church Location</a>
         </div>
         <div class="location-item">
           <p class="location-time">6.30 PM onwards · Reception</p>
-          <h3><b>Mount Lavinia Hotel</b></h3>
+          <h3><b>Empire Ballroom<br>Mount Lavinia Hotel</b></h3>
           <a class="gold-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mount+Lavinia+Hotel+Sri+Lanka" target="_blank" rel="noopener noreferrer">View Reception Location</a>
         </div>
       </div>
@@ -121,16 +135,16 @@
       <div class="rsvp-contacts">
         <div class="rsvp-contact">
           <h3>Oshadhi</h3>
-          <p>077 003 5925</p>
+          
           <a class="gold-btn rsvp-btn" href="https://wa.me/94770035925?text=We%20would%20like%20to%20respond%20to%20Gimhan%20and%20Oshadhi%27s%20wedding%20invitation." target="_blank" rel="noopener noreferrer">WhatsApp Oshadhi</a>
         </div>
         <div class="rsvp-contact">
           <h3>Gimhan</h3>
-          <p>077 285 6479</p>
+          
           <a class="gold-btn rsvp-btn" href="https://wa.me/94772856479?text=We%20would%20like%20to%20respond%20to%20Gimhan%20and%20Oshadhi%27s%20wedding%20invitation." target="_blank" rel="noopener noreferrer">WhatsApp Gimhan</a>
         </div>
       </div>
-      <p class="rsvp-note">Please contact either Oshadhi or Gimhan through WhatsApp before 15th of January.</p>
+      <p class="rsvp-note">Please contact either Oshadhi or Gimhan through WhatsApp before 15 January.</p>
     </section>
 
     <footer class="footer-note reveal">

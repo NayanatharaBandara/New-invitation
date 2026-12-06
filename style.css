@@ -562,3 +562,75 @@ body {
     border-radius: 7px;
   }
 }
+
+
+/* Separate bride/groom columns with each family directly below the name */
+.couple-family-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 42px);
+  max-width: 790px;
+  margin: 10px auto 0;
+}
+.couple-family-column { min-width: 0; text-align: center; }
+.couple-family-column .couple-names {
+  margin-bottom: 10px;
+  font-size: clamp(3rem, 6.5vw, 5rem);
+}
+.couple-family-divider {
+  width: 1px;
+  height: 126px;
+  background: var(--gold-border);
+}
+.parent-line {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-dark);
+  font-size: .78rem;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.couple-family-column .family-message { font-size: .88rem; }
+.couple-family-column .family-names { line-height: 1.85; }
+.family-note {
+  margin-top: 22px;
+  color: var(--text-soft);
+  font-style: italic;
+  font-size: .9rem;
+}
+.rsvp-contact p { display: none; }
+
+/* Gentle, low-density falling petals */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+.falling-petal {
+  position: absolute;
+  top: -35px;
+  width: 10px;
+  height: 14px;
+  border-radius: 80% 0 80% 0;
+  background: rgba(202, 157, 135, .55);
+  animation: petal-fall linear infinite;
+  filter: blur(.15px);
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: .68; }
+  85% { opacity: .62; }
+  100% { transform: translate3d(45px, 110vh, 0) rotate(330deg); opacity: 0; }
+}
+@media (max-width: 620px) {
+  .couple-family-grid { gap: 12px; }
+  .couple-family-column .couple-names { font-size: clamp(2.4rem, 9vw, 3.6rem); }
+  .couple-family-column .family-message { font-size: .76rem; }
+  .couple-family-divider { height: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .falling-petal { animation: none; display: none; }
+}
